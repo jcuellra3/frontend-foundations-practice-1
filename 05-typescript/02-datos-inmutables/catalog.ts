@@ -11,6 +11,11 @@ export type Collection = Readonly<{
   category: CategoryId;
 }>;
 
+/*
+ * Una unión literal derivada con `as const` mantiene una única fuente de verdad
+ * sincronizada con `categories` y evita generar código adicional en runtime.
+ * Es preferible a `enum` para este caso.
+ */
 export function renameCollection(
   collection: Collection,
   title: string,
