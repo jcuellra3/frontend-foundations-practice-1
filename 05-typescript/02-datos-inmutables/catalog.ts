@@ -5,14 +5,25 @@ export const categories = [
 ] as const satisfies readonly { id: string; label: string }[];
 
 export type CategoryId = (typeof categories)[number]['id'];
-export type Collection = Readonly<{ id: string; title: string; category: CategoryId }>;
+export type Collection = Readonly<{
+  id: string;
+  title: string;
+  category: CategoryId;
+}>;
 
-export function renameCollection(collection: Collection, title: string): Collection {
-  // TODO: devuelve una nueva colección y conserva el tipo readonly.
-  return collection;
+export function renameCollection(
+  collection: Collection,
+  title: string,
+): Collection {
+  return { ...collection, title };
 }
 
 export function categoryLabel(category: CategoryId): string {
-  // TODO: encuentra la etiqueta sin forzar un tipo inseguro.
-  return category;
+  const found = categories.find((item) => item.id === category);
+
+  if (!found) {
+    throw new Error('Categoría desconocida');
+  }
+
+  return found.label;
 }
